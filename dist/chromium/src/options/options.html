@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zi: Web &amp; AD Blocker — Dashboard</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../assets/icons/icon-128.png" alt="Zi Shield" class="brand-logo" />
+        <div>
+          <h1>Zi: Web &amp; AD Blocker</h1>
+          <p class="subtitle">Brave-Inspired Ad Shield &amp; Multi-Repository Blacklist Engine</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <label class="schedule-wrap">
+          <span>Auto-Update:</span>
+          <select id="sel-auto-update">
+            <option value="6">Every 6 Hours</option>
+            <option value="12">Every 12 Hours</option>
+            <option value="24">Every 24 Hours</option>
+            <option value="0">Manual Only</option>
+          </select>
+        </label>
+        <button id="btn-sync-all" class="btn-primary">Update All Repositories Now</button>
+      </div>
+    </header>
+
+    <div id="sync-banner" class="sync-banner hidden">
+      <div class="sync-banner-text" id="sync-banner-text">Syncing repositories...</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="sync-progress-fill"></div>
+      </div>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Blacklisted Threat Domains</span>
+        <strong class="stat-value" id="stat-threats-indexed">0</strong>
+        <span class="stat-sub">Malware, phishing &amp; scam feeds</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Ad &amp; Tracker Domains</span>
+        <strong class="stat-value" id="stat-ads-indexed">0</strong>
+        <span class="stat-sub" id="stat-dnr-rules">0 network DNR rules active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active Safe Repositories</span>
+        <strong class="stat-value" id="stat-repos-active">0</strong>
+        <span class="stat-sub" id="stat-last-sync">Last sync: Never</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Lifetime Blocked Events</span>
+        <strong class="stat-value" id="stat-lifetime-total">0</strong>
+        <span class="stat-sub" id="stat-lifetime-breakdown">0 ads &bull; 0 threats</span>
+      </div>
+    </section>
+
+    <nav class="tabs-bar">
+      <button class="tab-btn active" data-tab="repos">Blacklist &amp; Adblock Repositories</button>
+      <button class="tab-btn" data-tab="shields">Brave-Style Shield Defaults</button>
+      <button class="tab-btn" data-tab="lists">Whitelist &amp; Custom Blacklist</button>
+    </nav>
+
+    <!-- TAB 1: REPOSITORIES -->
+    <section id="tab-repos" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Configured Blocklist Repositories</h2>
+          <p>Updates blacklisted sites and ad/tracker rules automatically from curated open-source repositories.</p>
+        </div>
+      </div>
+
+      <div id="repo-list" class="repo-grid"></div>
+
+      <form id="form-add-repo" class="card-panel add-repo-form">
+        <h3>Add Custom Safe Repository (HTTPS)</h3>
+        <div class="form-row">
+          <input type="text" id="input-repo-name" placeholder="Repository name (e.g. Custom Threat Feed)" required />
+          <input type="url" id="input-repo-url" placeholder="https://raw.githubusercontent.com/.../list.txt" required />
+          <select id="input-repo-cat">
+            <option value="blacklist">Threat Blacklist (Malware / Phishing)</option>
+            <option value="adblock">Ads &amp; Trackers</option>
+            <option value="both">Both (Blacklist + Adblock)</option>
+          </select>
+          <button type="submit" class="btn-primary">Add &amp; Sync</button>
+        </div>
+        <p class="form-hint">Supports Plain Domains, Hosts (`0.0.0.0`), Wildcard (`*.domain`), and Adblock (`||domain^`) formats.</p>
+        <div id="repo-form-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- TAB 2: SHIELD DEFAULTS -->
+    <section id="tab-shields" class="tab-panel">
+      <div class="card-panel settings-list">
+        <h2>Default Brave-Inspired Shield Settings</h2>
+        <div class="setting-item">
+          <div>
+            <strong>Global Zi Shields</strong>
+            <p>Master switch enabling or pausing all ad, tracker, cosmetic, and threat blocking.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-global-shields" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Default Protection Level</strong>
+            <p>Aggressive mode adds stricter annoyance, sticky ad, and cookie banner hiding.</p>
+          </div>
+          <select id="opt-protection-level">
+            <option value="standard">Standard (Recommended)</option>
+            <option value="aggressive">Aggressive</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Block Trackers &amp; Ads</strong>
+            <p>Blocks third-party ad exchanges, tracking scripts, analytics, and telemetry pixels.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-block-ads" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Malicious Website Blacklist Guard</strong>
+            <p>Intercepts phishing, malware, and scam URLs using 5+ live security repositories.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-block-malware" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Cosmetic Element Hiding</strong>
+            <p>Collapses ad containers, native Outbrain/Taboola cards, and sponsored page slots.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-cosmetic" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Aggressive Annoyance &amp; Sticky Ad Hiding</strong>
+            <p>Always hide floating ad footers, newsletter modals, and consent overlays.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-aggressive-cosmetic" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Strip URL Tracking Parameters</strong>
+            <p>Automatically strips utm_*, fbclid, gclid, msclkid, igshid, and ad click IDs.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-strip-params" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Upgrade Connections to HTTPS</strong>
+            <p>Automatically upgrades insecure HTTP connections to HTTPS (excludes localhost).</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-upgrade-https" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHITELIST & CUSTOM BLACKLIST -->
+    <section id="tab-lists" class="tab-panel">
+      <div class="dual-lists">
+        <div class="card-panel">
+          <h3>Trusted Sites (Whitelist / Shields Down)</h3>
+          <p class="list-desc">Domains here bypass ad blocking, cosmetic filtering, and blacklist warnings.</p>
+          <form id="form-add-whitelist" class="inline-form">
+            <input type="text" id="input-whitelist-domain" placeholder="example.com" required />
+            <button type="submit" class="btn-secondary">Add Domain</button>
+          </form>
+          <ul id="list-whitelist" class="domain-list"></ul>
+        </div>
+
+        <div class="card-panel">
+          <h3>Custom Blacklisted Sites</h3>
+          <p class="list-desc">User-specified domains blocked immediately across main pages and subresources.</p>
+          <form id="form-add-block" class="inline-form">
+            <input type="text" id="input-block-domain" placeholder="bad-domain.com" required />
+            <button type="submit" class="btn-secondary">Block Domain</button>
+          </form>
+          <ul id="list-custom-block" class="domain-list"></ul>
+        </div>
+      </div>
+
+      <div class="card-panel backup-bar">
+        <div>
+          <strong>Backup &amp; Restore User Lists</strong>
+          <p>Export or import your Trusted Whitelist and Custom Blacklist as JSON.</p>
+        </div>
+        <div class="backup-actions">
+          <button id="btn-export-lists" class="btn-secondary">Export JSON</button>
+          <label class="btn-secondary file-label">
+            Import JSON
+            <input type="file" id="input-import-lists" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

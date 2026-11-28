@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adservice.google.com",
+        "pagead2.googlesyndication.com",
+        "tpc.googlesyndication.com",
+        "adnxs.com",
+        "adsrvr.org",
+        "rubiconproject.com",
+        "pubmatic.com",
+        "openx.net",
+        "criteo.com",
+        "criteo.net",
+        "casalemedia.com",
+        "indexww.com",
+        "contextweb.com",
+        "bidswitch.net",
+        "smartadserver.com",
+        "media.net",
+        "33across.com",
+        "sharethrough.com",
+        "triplelift.com",
+        "sovrn.com",
+        "lijit.com",
+        "rhythmone.com",
+        "advertising.com",
+        "adform.net",
+        "adtech.de",
+        "adtechus.com",
+        "exponential.com",
+        "teads.tv"
+      ],
+      "resourceTypes": ["sub_frame", "stylesheet", "script", "image", "font", "object", "xmlhttprequest", "ping", "media", "websocket", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "taboola.com",
+        "outbrain.com",
+        "revcontent.com",
+        "mgid.com",
+        "zergnet.com",
+        "nativo.com",
+        "ligatus.com",
+        "zemanta.com",
+        "popads.net",
+        "popcash.net",
+        "propellerads.com",
+        "adsterra.com",
+        "exoclick.com",
+        "trafficjunky.net",
+        "juicyads.com",
+        "clickadu.com",
+        "hilltopads.net",
+        "admaven.com",
+        "bidvertiser.com",
+        "infolinks.com",
+        "chitika.net",
+        "buysellads.com",
+        "carbonads.net",
+        "adroll.com",
+        "rlcdn.com",
+        "yieldmo.com",
+        "kargo.com",
+        "undertone.com",
+        "gumgum.com",
+        "unrulymedia.com"
+      ],
+      "resourceTypes": ["sub_frame", "stylesheet", "script", "image", "font", "object", "xmlhttprequest", "ping", "media", "websocket", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "google-analytics.com",
+        "googletagmanager.com",
+        "googletagservices.com",
+        "analytics.google.com",
+        "scorecardresearch.com",
+        "quantserve.com",
+        "chartbeat.com",
+        "chartbeat.net",
+        "hotjar.com",
+        "hotjar.io",
+        "fullstory.com",
+        "mouseflow.com",
+        "crazyegg.com",
+        "luckyorange.com",
+        "inspectlet.com",
+        "clicktale.net",
+        "mixpanel.com",
+        "mxpnl.com",
+        "amplitude.com",
+        "segment.io",
+        "segment.com",
+        "heapanalytics.com",
+        "kissmetrics.com",
+        "omtrdc.net",
+        "2o7.net",
+        "demdex.net",
+        "krxd.net",
+        "bluekai.com",
+        "exelator.com",
+        "eyeota.net"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame", "script", "image", "xmlhttprequest", "ping", "websocket", "other"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "connect.facebook.net",
+        "pixel.facebook.com",
+        "analytics.tiktok.com",
+        "analytics.twitter.com",
+        "ads-twitter.com",
+        "snap.licdn.com",
+        "px.ads.linkedin.com",
+        "sc-static.net",
+        "tr.snapchat.com",
+        "ct.pinterest.com",
+        "bat.bing.com",
+        "c.bing.com",
+        "amazon-adsystem.com",
+        "assoc-amazon.com",
+        "fls-na.amazon-adsystem.com",
+        "adcolony.com",
+        "applovin.com",
+        "vungle.com",
+        "unityads.unity3d.com",
+        "chartboost.com",
+        "inmobi.com",
+        "mopub.com",
+        "smaato.net",
+        "fyber.com",
+        "ironsrc.com",
+        "tapjoy.com",
+        "branch.io",
+        "adjust.com",
+        "appsflyer.com",
+        "kochava.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame", "script", "image", "xmlhttprequest", "ping", "websocket", "other"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "addthis.com",
+        "sharethis.com",
+        "disqusads.com",
+        "newrelic.com",
+        "nr-data.net",
+        "bugsnag.com",
+        "optimizely.com",
+        "everesttech.net",
+        "mathtag.com",
+        "turn.com",
+        "agkn.com",
+        "narrativ.com",
+        "skimresources.com",
+        "viglink.com",
+        "tapad.com",
+        "liveramp.com",
+        "crwdcntrl.net",
+        "lotame.com",
+        "dotomi.com",
+        "conversantmedia.com",
+        "mediamath.com",
+        "tradedesk.com",
+        "simplifi.com",
+        "simpli.fi",
+        "moatads.com",
+        "doubleverify.com",
+        "adsafeprotected.com",
+        "iasds01.com",
+        "imrworldwide.com",
+        "bounceexchange.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame", "script", "image", "xmlhttprequest", "ping", "websocket", "other"]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*/pagead/*",
+      "resourceTypes": ["script", "sub_frame", "image", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*/adsense/*",
+      "resourceTypes": ["script", "sub_frame"]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*/prebid*.js",
+      "resourceTypes": ["script"]
+    }
+  }
+]

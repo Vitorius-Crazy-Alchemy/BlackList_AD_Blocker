@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Blocked — Zi: Web &amp; AD Blocker</title>
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="blocked-shell">
+    <div class="warning-card">
+      <div class="warning-header">
+        <img src="../../assets/icons/icon-128.png" alt="Zi Shield" class="shield-icon" />
+        <div>
+          <span class="badge-danger">THREAT INTERCEPTED</span>
+          <h1>Dangerous Website Blocked</h1>
+        </div>
+      </div>
+
+      <p class="warning-copy">
+        <strong>Zi: Web &amp; AD Blocker</strong> prevented this page from loading because the domain appears on one or more active threat intelligence blacklists.
+      </p>
+
+      <div class="details-box">
+        <div class="detail-row">
+          <span class="detail-label">Blocked Domain</span>
+          <code id="blocked-domain" class="detail-val">unknown</code>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Requested URL</span>
+          <code id="blocked-url" class="detail-val url-wrap">unknown</code>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Flagged By Repositories</span>
+          <div id="blocked-sources" class="source-tags"></div>
+        </div>
+      </div>
+
+      <div class="primary-actions">
+        <button id="btn-back-safety" class="btn-safety">Go Back to Safety</button>
+        <button id="btn-toggle-advanced" class="btn-ghost">Advanced Options</button>
+      </div>
+
+      <div id="advanced-panel" class="advanced-panel hidden">
+        <p class="risk-note">
+          Visiting blacklisted websites may expose your device to phishing, credential theft, or malware payloads. Only proceed if you are certain this is a false positive.
+        </p>
+        <div class="override-actions">
+          <button id="btn-allow-temp" class="btn-warn">Proceed Once (Allow 12 Hours)</button>
+          <button id="btn-whitelist" class="btn-outline-danger">Trust &amp; Whitelist Domain Permanently</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

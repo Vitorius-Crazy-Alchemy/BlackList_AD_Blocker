@@ -1,0 +1,127 @@
+/**
+ * Built-in catalog of popular, safe, open-source threat blacklist and adblock repositories.
+ * Exceeds the 5-repository minimum (7 enabled by default, 8 curated total + custom user feeds).
+ */
+
+export const DEFAULT_REPOSITORIES = [
+  {
+    id: 'hagezi-tif-mini',
+    name: 'HaGeZi Threat Intelligence Feeds (TIF Mini)',
+    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/tif.mini.txt',
+    homepage: 'https://github.com/hagezi/dns-blocklists',
+    category: 'blacklist',
+    description: 'Malware, phishing, C2 servers, scam & cryptojacking threat feeds (size-optimized).',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'urlhaus-domains',
+    name: 'URLhaus Malware Domains (abuse.ch)',
+    url: 'https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-domains-online.txt',
+    homepage: 'https://gitlab.com/malware-filter/urlhaus-filter',
+    category: 'blacklist',
+    description: 'Active malware distribution domains compiled from the abuse.ch URLhaus database.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'phishing-army',
+    name: 'Phishing Army Blocklist',
+    url: 'https://phishing.army/download/phishing_army_blocklist.txt',
+    homepage: 'https://phishing.army/',
+    category: 'blacklist',
+    description: 'Continuously curated community blocklist targeting active phishing domains.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'phishing-database',
+    name: 'Phishing.Database Active Domains',
+    url: 'https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt',
+    homepage: 'https://github.com/Phishing-Database/Phishing.Database',
+    category: 'blacklist',
+    description: 'PyFunceble-verified active phishing domains monitored multiple times daily.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'stevenblack-hosts',
+    name: 'StevenBlack Unified Hosts (Adware + Malware)',
+    url: 'https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts',
+    homepage: 'https://github.com/StevenBlack/hosts',
+    category: 'both',
+    description: 'Reputable unified hosts list consolidating adware, malware, and tracking domains.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'peter-lowe',
+    name: "Peter Lowe's Ad & Tracking List",
+    url: 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext',
+    homepage: 'https://pgl.yoyo.org/adservers/',
+    category: 'adblock',
+    description: 'Well-maintained list of known advertisement servers and web tracking hosts.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'adguard-dns',
+    name: 'AdGuard DNS Filter',
+    url: 'https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt',
+    homepage: 'https://github.com/AdguardTeam/AdguardSDNSFilter',
+    category: 'adblock',
+    description: 'Official AdGuard filter combining EasyList, EasyPrivacy, and mobile ad filters.',
+    enabled: true,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  },
+  {
+    id: 'oisd-small',
+    name: 'OISD Small Blocklist',
+    url: 'https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_small.txt',
+    homepage: 'https://oisd.nl/',
+    category: 'adblock',
+    description: 'Lightweight ad-focused blocklist prioritizing zero breakage on everyday websites.',
+    enabled: false,
+    builtin: true,
+    status: 'pending',
+    entryCount: 0,
+    lastUpdated: null,
+    etag: null,
+    lastError: null
+  }
+];

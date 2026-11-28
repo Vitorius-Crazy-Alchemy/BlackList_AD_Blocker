@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zi: Web &amp; AD Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="zi-popup">
+    <header class="zi-header">
+      <div class="zi-brand">
+        <img src="../../assets/icons/icon-48.png" alt="Zi Logo" class="zi-logo" />
+        <div class="zi-brand-text">
+          <h1>Zi: Web &amp; AD Blocker</h1>
+          <span id="global-status-pill" class="status-pill status-active">SHIELDS UP</span>
+        </div>
+      </div>
+      <div class="zi-header-actions">
+        <button id="btn-global-toggle" class="icon-btn" title="Pause or Resume Global Shields" aria-label="Toggle Global Shields">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </button>
+        <button id="btn-open-options" class="icon-btn" title="Open Dashboard &amp; Repositories" aria-label="Open Settings Dashboard">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="site-card" id="site-card">
+      <div class="site-top-row">
+        <div class="site-info">
+          <span class="site-label">Shields for this site</span>
+          <h2 id="site-hostname" class="site-hostname">Loading...</h2>
+        </div>
+        <label class="brave-toggle" title="Toggle Shields for this site">
+          <input type="checkbox" id="toggle-site-shields" checked />
+          <span class="brave-slider"></span>
+        </label>
+      </div>
+
+      <div class="hero-counter">
+        <div class="counter-value" id="tab-blocked-count">0</div>
+        <div class="counter-caption">Trackers, Ads &amp; Threats Blocked</div>
+        <div class="counter-breakdown">
+          <span>Ads: <strong id="count-ads">0</strong></span>
+          <span>Cosmetic: <strong id="count-cosmetic">0</strong></span>
+          <span>Params: <strong id="count-params">0</strong></span>
+          <span>Threats: <strong id="count-threats">0</strong></span>
+        </div>
+      </div>
+
+      <div class="mode-selector" id="mode-selector">
+        <button class="mode-btn" data-mode="standard">Standard</button>
+        <button class="mode-btn" data-mode="aggressive">Aggressive</button>
+        <button class="mode-btn" data-mode="disabled">Down</button>
+      </div>
+    </section>
+
+    <section class="controls-card">
+      <div class="controls-header">
+        <span>Advanced Shield Controls</span>
+        <span class="lifetime-tag">Lifetime: <strong id="lifetime-blocked">0</strong></span>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <span class="control-title">Block Trackers &amp; Ads</span>
+          <span class="control-sub">Network ad exchanges &amp; analytics</span>
+        </div>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-block-ads" checked />
+          <span class="mini-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <span class="control-title">Malicious Site Blacklist Guard</span>
+          <span class="control-sub">Phishing, malware &amp; scam warning</span>
+        </div>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-block-malware" checked />
+          <span class="mini-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <span class="control-title">Cosmetic Element Hiding</span>
+          <span class="control-sub">Remove banners &amp; sponsored cards</span>
+        </div>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-cosmetic" checked />
+          <span class="mini-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <span class="control-title">Strip URL Tracking Parameters</span>
+          <span class="control-sub">Remove utm_*, fbclid, gclid</span>
+        </div>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-strip-params" checked />
+          <span class="mini-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <span class="control-title">Upgrade Connections to HTTPS</span>
+          <span class="control-sub">Brave-style automatic HTTPS</span>
+        </div>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-https-upgrade" />
+          <span class="mini-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="zi-footer">
+      <div class="sync-summary">
+        <div class="sync-line">
+          <span id="repo-active-label">7 Lists Active</span>
+          <span>&bull;</span>
+          <span id="threat-domain-count">0 Blacklisted</span>
+        </div>
+        <div class="sync-sub" id="last-sync-label">Last updated: Never</div>
+      </div>
+      <div class="footer-actions">
+        <button id="btn-sync-now" class="btn-sync">Update Lists</button>
+        <button id="btn-dashboard" class="btn-secondary">Dashboard</button>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

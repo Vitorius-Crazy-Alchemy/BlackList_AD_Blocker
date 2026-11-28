@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "Zi: Web & AD Blocker",
+  "short_name": "Zi Blocker",
+  "version": "1.0.0",
+  "description": "Brave-inspired ad, tracker & cosmetic blocker with multi-repository threat blacklist protection from 5+ trusted security feeds.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zi-web-ad-blocker@zi-shield.org",
+      "strict_min_version": "113.0"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Zi: Web & AD Blocker",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "src/background/service-worker.js"
+    ],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "tabs",
+    "webNavigation",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content/cosmetic.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "rules_ads_trackers",
+        "enabled": true,
+        "path": "rules/ads_trackers.json"
+      },
+      {
+        "id": "rules_privacy_params",
+        "enabled": true,
+        "path": "rules/privacy_params.json"
+      },
+      {
+        "id": "rules_malware_seed",
+        "enabled": true,
+        "path": "rules/malware_seed.json"
+      },
+      {
+        "id": "rules_https_upgrade",
+        "enabled": false,
+        "path": "rules/https_upgrade.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/blocked/blocked.html",
+        "assets/icons/icon-128.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

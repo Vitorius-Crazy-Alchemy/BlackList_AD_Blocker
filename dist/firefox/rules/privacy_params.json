@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "priority": 50,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "utm_source_platform",
+              "utm_creative_format",
+              "utm_marketing_tactic",
+              "fbclid",
+              "gclid",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_cid",
+              "mc_eid",
+              "igshid",
+              "igsh",
+              "_hsenc",
+              "_hsmi",
+              "yclid",
+              "wickedid",
+              "oly_enc_id",
+              "oly_anon_id",
+              "vero_id",
+              "_openstat",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "s_kwcid",
+              "zanpid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "?",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 50,
+    "action": { "type": "block" },
+    "condition": {
+      "domainType": "thirdParty",
+      "resourceTypes": ["ping", "csp_report"]
+    }
+  }
+]

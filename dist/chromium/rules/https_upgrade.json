@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "priority": 10,
+    "action": { "type": "upgradeScheme" },
+    "condition": {
+      "urlFilter": "http://*",
+      "excludedInitiatorDomains": ["localhost", "127.0.0.1"],
+      "excludedRequestDomains": ["localhost", "127.0.0.1"],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "object",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  }
+]
